@@ -32,8 +32,8 @@ function UnlockPage() {
   const [busy, setBusy] = useState(false);
 
   return (
-    <div className="unlock-room min-h-screen px-4">
-      <div className="relative z-10 grid min-h-screen place-items-center">
+    <div className="unlock-room safe-area-page grid place-items-center">
+      <div className="relative z-10 w-full max-w-md">
         <div className="w-full max-w-md animate-fade-in">
           <div className="mb-8 text-center">
             <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#D89B3D] shadow-[var(--shadow-glow)]">

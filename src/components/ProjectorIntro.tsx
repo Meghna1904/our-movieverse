@@ -69,7 +69,7 @@ export function ProjectorIntro({ onDone }: { onDone: () => void }) {
         </p>
       </div>
 
-      <p className="animate-intro-text absolute bottom-8 text-[10px] tracking-widest text-muted-foreground/30 uppercase">
+      <p className="animate-intro-text absolute bottom-[calc(2rem+env(safe-area-inset-bottom))] text-[10px] tracking-widest text-muted-foreground/30 uppercase">
         Click to skip
       </p>
     </div>

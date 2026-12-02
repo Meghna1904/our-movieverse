@@ -119,6 +119,27 @@
   border: 1px solid var(--border);
 }
 
+.safe-area-shell,
+.safe-area-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.safe-area-dialog {
+  width: calc(100% - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+  max-height: min(90dvh, calc(100dvh - 2 * max(env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px))));
+}
+
+.safe-area-shell {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-area-page {
+  padding: env(safe-area-inset-top, 0px) calc(1rem + env(safe-area-inset-right, 0px))
+    env(safe-area-inset-bottom, 0px) calc(1rem + env(safe-area-inset-left, 0px));
+}
+
 @utility card-lift {
   transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms;
 }
@@ -525,8 +546,8 @@
 
 .garden-bloom-pop {
   position: fixed;
-  right: max(1rem, calc((100vw - 72rem) / 2));
-  bottom: 5.3rem;
+  right: max(calc(1rem + env(safe-area-inset-right, 0px)), calc((100vw - 72rem) / 2));
+  bottom: calc(5.3rem + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   display: flex;
   align-items: center;

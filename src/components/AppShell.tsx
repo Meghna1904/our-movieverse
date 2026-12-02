@@ -178,12 +178,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const lock = useServerFn(lockSite);
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-x-hidden">
+    <div className="safe-area-shell relative flex flex-col overflow-x-clip md:pb-[env(safe-area-inset-bottom)]">
       <MouseGlow />
       <DustParticles />
       <GardenBloomPop />
 
-      <header className="sticky top-0 z-40 glass">
+      <header className="sticky top-0 z-40 glass pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
           <Link to="/" className="flex items-center gap-2">
             <div className="grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-primary to-[#D89B3D] text-primary-foreground shadow-[var(--shadow-glow)]">
@@ -245,7 +245,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <nav className="md:hidden sticky bottom-0 z-40 glass border-t border-border">
+      <nav className="md:hidden sticky bottom-0 z-40 glass border-t border-border pb-[env(safe-area-inset-bottom)]">
         <div className="flex items-center justify-around py-2">
           {[...NAV, { to: "/add", label: "Add", icon: Plus }].map(
             ({ to, label, icon: Icon }) => {
